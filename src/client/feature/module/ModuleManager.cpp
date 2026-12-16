@@ -22,7 +22,7 @@
 #include "modules/game/HiveTranslate.h"
 #include "modules/game/KillNotification.h"
 #include "modules/game/Gyro.h"
-#include "impl/game/CrystalOptimizer.h"
+#include "modules/game/CrystalOptimizer.h"
 
 #include "modules/visual/Fullbright.h"
 #include "modules/visual/MotionBlur.h"
