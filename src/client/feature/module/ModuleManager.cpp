@@ -23,6 +23,7 @@
 #include "modules/game/KillNotification.h"
 #include "modules/game/Gyro.h"
 #include "modules/game/CrystalOptimizer.h"
+#include "modules/game/RenderOptimizer.h"
 
 #include "modules/visual/Fullbright.h"
 #include "modules/visual/MotionBlur.h"
@@ -116,6 +117,7 @@ ModuleManager::ModuleManager() {
     this->items.push_back(std::make_shared<SkinStealer>());
     this->items.push_back(std::make_shared<KillNotification>());
     this->items.push_back(std::make_shared<CrystalOptimizer>());
+    this->items.push_back(std::make_shared<RenderOptimizer>());
 
     for (auto& mod : items) {
         mod->onInit();
