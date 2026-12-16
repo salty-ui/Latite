@@ -22,7 +22,7 @@ void TextHotkey::onKey(Event& evG) {
     if (ev.isDown() && ev.getKey() == std::get<KeyValue>(this->textKey) && !ev.inUI()) {
         auto now = std::chrono::system_clock::now();
 
-        if (now - lastSend > 2s) {
+        if (now - lastSend > 0s) {
             auto msg = util::WStrToStr(std::get<TextValue>(this->textMessage).str);
             if (msg.size() < 1 || msg.size() > 200) {
                 return;
