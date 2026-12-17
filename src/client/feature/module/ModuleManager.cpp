@@ -25,6 +25,8 @@
 #include "modules/game/CrystalOptimizer.h"
 #include "modules/game/ACOPT.h"
 #include "modules/game/COPT.h"
+#include "modules/game/ParticleAnimationDisabler.h"
+
 
 #include "modules/visual/Fullbright.h"
 #include "modules/visual/MotionBlur.h"
@@ -120,6 +122,7 @@ ModuleManager::ModuleManager() {
     this->items.push_back(std::make_shared<CrystalOptimizer>());
     this->items.push_back(std::make_shared<ACOPT>());
     this->items.push_back(std::make_shared<COPT>());
+    this->items.push_back(std::make_shared<ParticleAnimationDisabler>());
     
     for (auto& mod : items) {
         mod->onInit();
