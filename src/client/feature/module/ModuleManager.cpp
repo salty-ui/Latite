@@ -56,6 +56,7 @@
 #include "modules/hud/FrameTimeDisplay.h"
 #include "modules/hud/WAILA.h"
 #include "modules/hud/DirectionHud.h"
+#include "modules/hud/TotemCounter.h"
 
 #include "client/event/events/KeyUpdateEvent.h"
 
@@ -114,6 +115,7 @@ ModuleManager::ModuleManager() {
     this->items.push_back(std::make_shared<BlockGame>());
     this->items.push_back(std::make_shared<SkinStealer>());
     this->items.push_back(std::make_shared<KillNotification>());
+    this->items.push_back(std::make_shared<TotemCounter>());
     
     for (auto& mod : items) {
         mod->onInit();
