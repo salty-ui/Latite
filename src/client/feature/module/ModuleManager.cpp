@@ -27,7 +27,6 @@
 #include "modules/game/COPT.h"
 #include "modules/game/ParticleAnimationDisabler.h"
 
-
 #include "modules/visual/Fullbright.h"
 #include "modules/visual/MotionBlur.h"
 #include "modules/visual/HurtColor.h"
