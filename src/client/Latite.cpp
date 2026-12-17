@@ -1,4 +1,4 @@
-﻿#include "pch.h"
+#include "pch.h"
 // LatiteRecode.cpp : Defines the entry point for the application.
 //
 #include <cstdint>
@@ -588,7 +588,13 @@ void Latite::threadsafeInit() {
     // auto app = winrt::Windows::UI::ViewManagement::ApplicationView::GetForCurrentView();
     std::string vstr(this->version);
 
-    auto ws = util::StrToWStr("Minecraft");
+#if defined(LATITE_NIGHTLY)
+    auto ws = util::StrToWStr("Latite Client [NIGHTLY] " + gameVersion + " " + vstr + "/" + getBuildTimestamp());
+#elif defined(LATITE_DEBUG)
+    auto ws = util::StrToWStr("Latite Client [DEBUG] " + gameVersion + " " + vstr + "/" + getBuildTimestamp());
+#else
+    auto ws = util::StrToWStr("Latite Client " + vstr);
+#endif
 
     // app.Title(ws);
     SetWindowTextW(SDK::GameCore::get()->hwnd, ws.c_str());
