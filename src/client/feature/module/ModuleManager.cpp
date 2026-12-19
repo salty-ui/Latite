@@ -24,6 +24,8 @@
 #include "modules/game/Gyro.h"
 #include "modules/game/NoRender.h"
 #include "modules/game/NoDelay.h"
+#include "modules/game/NoSwing.h"
+#include "modules/game/CrystalRemover.h"
 
 #include "modules/visual/Fullbright.h"
 #include "modules/visual/MotionBlur.h"
@@ -120,6 +122,8 @@ ModuleManager::ModuleManager() {
     this->items.push_back(std::make_shared<TotemCounter>());
     this->items.push_back(std::make_shared<NoRender>());
     this->items.push_back(std::make_shared<NoDelay>());
+    this->items.push_back(std::make_shared<NoSwing>());
+    this->items.push_back(std::make_shared<CrystalRemover>());
     
     for (auto& mod : items) {
         mod->onInit();
