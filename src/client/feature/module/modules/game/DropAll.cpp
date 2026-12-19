@@ -1,28 +1,24 @@
+
 #include "pch.h"
 #include "DropAll.h"
 
 #include <Windows.h>
-
 #include "client/event/events/KeyUpdateEvent.h"
 
 namespace {
     void sendDropAll() {
         INPUT inputs[4] = {};
 
-        // Ctrl down
         inputs[0].type = INPUT_KEYBOARD;
         inputs[0].ki.wVk = VK_CONTROL;
 
-        // Q down
         inputs[1].type = INPUT_KEYBOARD;
         inputs[1].ki.wVk = 'Q';
 
-        // Q up
         inputs[2].type = INPUT_KEYBOARD;
         inputs[2].ki.wVk = 'Q';
         inputs[2].ki.dwFlags = KEYEVENTF_KEYUP;
 
-        // Ctrl up
         inputs[3].type = INPUT_KEYBOARD;
         inputs[3].ki.wVk = VK_CONTROL;
         inputs[3].ki.dwFlags = KEYEVENTF_KEYUP;
@@ -68,8 +64,6 @@ void DropAll::onKey(Event& evGeneric) {
 
     keyWasDown = true;
 
-    if (ev.inUI())
-        return;
-
+    // Allow Drop All to activate while inventory is open.
     sendDropAll();
 }
