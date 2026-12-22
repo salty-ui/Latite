@@ -27,6 +27,7 @@
 #include "modules/game/NoSwing.h"
 #include "modules/game/CrystalRemover.h"
 #include "modules/game/DropAll.h"
+#include "modules/game/InteractionDelay.h"
 
 #include "modules/visual/Fullbright.h"
 #include "modules/visual/MotionBlur.h"
@@ -126,6 +127,7 @@ ModuleManager::ModuleManager() {
     this->items.push_back(std::make_shared<NoSwing>());
     this->items.push_back(std::make_shared<CrystalRemover>());
     this->items.push_back(std::make_shared<DropAll>());
+    this->items.push_back(std::make_shared<InteractionDelay>());
     
     for (auto& mod : items) {
         mod->onInit();
