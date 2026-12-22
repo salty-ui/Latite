@@ -9,5 +9,5 @@ public:
     void onGamma(Event& ev);
 
 private:
-    ValueType gamma = FloatValue(25.f);
+    ValueType gamma = FloatValue(100.f);
 };
