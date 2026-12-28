@@ -4,7 +4,7 @@
 #include <mc/common/world/actor/Actor.h>
 
 // FIXME: AfterRenderEntityEvent does not trigger after 1.21.92 due to actor rendering changes or some shit
-class AfterRenderEntityEvent : public Event {
+class AfterRenderEntityEvent : public Cancellable {
 public:
     static const auto hash = TOHASH(AfterRenderEntityEvent);
 
