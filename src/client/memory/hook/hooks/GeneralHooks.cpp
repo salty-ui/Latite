@@ -194,7 +194,7 @@ BOOL __stdcall GenericHooks::hkLoadLibraryW(LPCWSTR lib) {
 int __fastcall GenericHooks::RakPeer_getAveragePing(void* obj, char* guidOrAddy) {
     int ping = AveragePingHook->oFunc<decltype(&RakPeer_getAveragePing)>()(obj, guidOrAddy);
     AveragePingEvent ev { ping };
-    Eventing::get().dispatch(ev);
+    AfterRenderEntityEvent ev
     return ping;
 }
 
